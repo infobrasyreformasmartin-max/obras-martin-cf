@@ -1,0 +1,46 @@
+OBRAS Y REFORMAS MARTÍN · Web + gestor para Cloudflare Pages (vPControl · TecnoViPi)
+
+QUÉ HAY EN ESTA CARPETA
+  public/index.html          La web pública.
+  public/gestor/index.html   El gestor (presupuestos, facturas, trabajadores y fotos de la web).
+  public/_headers            Evita que Google indexe el gestor.
+  functions/api.js           Guarda los datos y las fotos en la base de datos D1 de Cloudflare.
+
+La contraseña del gestor NO va en estos archivos: se pone en Cloudflare con el nombre CLAVE.
+
+PASOS
+ 1. GitHub: crea un repositorio nuevo (por ejemplo obras-martin-cf) en la cuenta
+    infobrasyreformasmartin-max y sube el contenido de esta carpeta (las carpetas
+    public y functions, y este LEEME).
+
+ 2. Cloudflare: crea una cuenta gratuita en dash.cloudflare.com.
+
+ 3. Base de datos: menú Storage & databases → D1 SQL database → Create database.
+    Nombre: obras-martin. No hace falta crear tablas: se crean solas.
+
+ 4. Proyecto: Workers & Pages → Create → pestaña Pages → Connect to Git (Import an existing Git repository).
+    Elige el repositorio. En la configuración:
+      Framework preset:        None
+      Build command:           (vacío)
+      Build output directory:  public
+    Pulsa Save and Deploy.
+
+ 5. Enlaces y contraseña: en el proyecto → Settings
+      Bindings → Add → D1 database → Variable name: DB → base de datos: obras-martin
+      Variables and Secrets → Add → tipo Secret → nombre: CLAVE → valor: la contraseña del gestor
+    Después: Deployments → en el último, menú ··· → Retry deployment (para que coja los cambios).
+
+ 6. Prueba: abre la dirección que te da (algo.pages.dev) y algo.pages.dev/gestor/.
+
+ 7. Dominio:
+    a) Cloudflare → Add a domain → obrasyreformasmartin.es → plan Free.
+       Cloudflare te da dos servidores DNS (nombres del tipo xxx.ns.cloudflare.com).
+    b) Profesional Hosting → tu dominio → Servidores DNS / DNS servers → pon los dos de Cloudflare.
+       (Tarda de unos minutos a unas horas.)
+    c) En el proyecto de Pages → Custom domains → Set up a custom domain →
+       obrasyreformasmartin.es, y otra vez para www.obrasyreformasmartin.es.
+
+ 8. Cuando la web y el gestor funcionen en obrasyreformasmartin.es, borra el proyecto de Netlify.
+
+PLAN GRATUITO DE CLOUDFLARE: sin aviso en la web, 100.000 peticiones al día y 5 GB de base de datos.
+Copias de seguridad: una al día de cada apartado del gestor, se guardan 30 días.
