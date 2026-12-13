@@ -1,9 +1,11 @@
-OBRAS Y REFORMAS MARTÍN · Web + gestor para Cloudflare Pages (vPControl · TecnoViPi)
+OBRAS Y REFORMAS MARTÍN · Web + gestor para Cloudflare Workers (vPControl · TecnoViPi)
 
 QUÉ HAY EN ESTA CARPETA
   public/index.html          La web pública.
   public/gestor/index.html   El gestor (presupuestos, facturas, trabajadores y fotos de la web).
   public/_headers            Evita que Google indexe el gestor.
+  src/index.js               Reparte: /api al gestor y el resto a la carpeta public.
+  wrangler.jsonc             Configuración de Cloudflare (incluye el enlace a la base de datos).
   functions/api.js           Guarda los datos y las fotos en la base de datos D1 de Cloudflare.
 
 La contraseña del gestor NO va en estos archivos: se pone en Cloudflare con el nombre CLAVE.
@@ -18,26 +20,22 @@ PASOS
  3. Base de datos: menú Storage & databases → D1 SQL database → Create database.
     Nombre: obras-martin. No hace falta crear tablas: se crean solas.
 
- 4. Proyecto: Workers & Pages → Create → pestaña Pages → Connect to Git (Import an existing Git repository).
-    Elige el repositorio. En la configuración:
-      Framework preset:        None
-      Build command:           (vacío)
-      Build output directory:  public
-    Pulsa Save and Deploy.
+ 4. Proyecto: Workers & Pages → Create application → From Git repository → Connect GitHub.
+    Elige el repositorio. Nombre del proyecto: obras-martin. Deja los comandos como vienen
+    (Deploy command: npx wrangler deploy) y pulsa Deploy.
+    El archivo wrangler.jsonc ya enlaza la base de datos D1 obras-martin con el nombre DB.
 
- 5. Enlaces y contraseña: en el proyecto → Settings
-      Bindings → Add → D1 database → Variable name: DB → base de datos: obras-martin
-      Variables and Secrets → Add → tipo Secret → nombre: CLAVE → valor: la contraseña del gestor
-    Después: Deployments → en el último, menú ··· → Retry deployment (para que coja los cambios).
+ 5. Contraseña: en el proyecto → Settings → Variables and Secrets → Add → tipo Secret →
+    nombre: CLAVE → valor: la contraseña del gestor → Deploy.
 
- 6. Prueba: abre la dirección que te da (algo.pages.dev) y algo.pages.dev/gestor/.
+ 6. Prueba: abre la dirección que te da (obras-martin.xxx.workers.dev) y esa dirección + /gestor/.
 
  7. Dominio:
     a) Cloudflare → Add a domain → obrasyreformasmartin.es → plan Free.
        Cloudflare te da dos servidores DNS (nombres del tipo xxx.ns.cloudflare.com).
     b) Profesional Hosting → tu dominio → Servidores DNS / DNS servers → pon los dos de Cloudflare.
        (Tarda de unos minutos a unas horas.)
-    c) En el proyecto de Pages → Custom domains → Set up a custom domain →
+    c) En el proyecto → Settings → Domains & Routes → Add → Custom domain →
        obrasyreformasmartin.es, y otra vez para www.obrasyreformasmartin.es.
 
  8. Cuando la web y el gestor funcionen en obrasyreformasmartin.es, borra el proyecto de Netlify.

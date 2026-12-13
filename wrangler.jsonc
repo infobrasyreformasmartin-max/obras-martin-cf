@@ -1,0 +1,17 @@
+{
+  "name": "obras-martin",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "obras-martin",
+      "database_id": "49ce074b-89c6-4e4a-86d5-660c395ebfc9"
+    }
+  ]
+}
